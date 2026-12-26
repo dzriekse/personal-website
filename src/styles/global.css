@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 
+/* Gatsby's wrapper is the real flex child of body on the home page; without
+   an explicit width it shrink-wraps the 700px card and overflows on phones. */
+#___gatsby {
+    width: 100%;
+}
+
 body {
     background-color: #f9f9ff; /* soft off-white */
     margin: 0;

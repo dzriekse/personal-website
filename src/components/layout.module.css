@@ -7,6 +7,8 @@
 .container {
   margin: auto;
   max-width: 900px;
+  padding: 0 1rem;
+  box-sizing: border-box;
   font-family: "Nata Sans", "Monaco", "Lucida Console", monospace;
   color: #333;
   /* font-size: 0.5rem; */
@@ -62,4 +64,24 @@
 .siteTitleLink:hover {
   text-decoration: inherit; /* can change to underline later maybe??? */
   color: inherit;
+}
+
+
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: #f9f9ff; /* keep sticky header readable over scrolling content */
+  }
+  .site-title {
+    font-size: 1.1rem;
+    margin: 1rem 0 0.5rem;
+    margin-right: 0;
+  }
+  .nav-links {
+    margin: 0 0 0.5rem;
+  }
+  .nav-link-item {
+    padding-right: 1.25rem;
+  }
 }
