@@ -1,0 +1,6 @@
+# dzriekse.com/resume -> resume on Google Drive.
+# 302 = temporary, so the target can be changed later without browsers caching the old one.
+[[redirects]]
+  from = "/resume"
+  to = "https://drive.google.com/file/d/1WuLd4j88BnOIhU6SGDZ6un9ZAjdKPh-2/view?usp=sharing"
+  status = 302

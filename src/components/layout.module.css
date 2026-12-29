@@ -3,7 +3,7 @@
 @import url(https://fonts.googleapis.com/css2?family=Nata+Sans&display=swap);
 @import url(https://fonts.googleapis.com/css2?family=Nanum+Gothic&display=swap);
 @import url(https://fonts.googleapis.com/css2?family=Figtree&display=swap);
-
+@import url(https://fonts.googleapis.com/css2?family=Alata&display=swap);
 .container {
   margin: auto;
   max-width: 900px;
@@ -39,7 +39,7 @@
   color: inherit;
 }
 .nav-link-text {
-  color: rgb(137, 102, 147);
+  color: rgb(71, 5, 90);
   text-decoration: none;
 }
 
@@ -49,7 +49,7 @@
 
 .site-title {
   font-size: 1.5rem;
-  color: rgb(137, 102, 147);
+  color: rgb(71, 5, 90);
   font-weight: 600;
   margin: 3rem 0;
   margin-right: 3rem;
@@ -67,11 +67,37 @@
 }
 
 
+/* Home page: header floats transparently over the full-bleed hero */
+.heroContainer {
+  margin: 0;
+  max-width: none;
+  padding: 0;
+  font-family: "Nata Sans", "Monaco", "Lucida Console", monospace;
+  color: #333;
+}
+
+.heroHeader {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* same column, padding and children as the normal header, just overlaid */
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+.heroTitleHidden {
+  visibility: hidden;
+}
+
 @media (max-width: 600px) {
   .header {
     flex-direction: column;
     align-items: flex-start;
-    background-color: #f9f9ff; /* keep sticky header readable over scrolling content */
+    background-color: #eceef2; /* keep sticky header readable over scrolling content */
   }
   .site-title {
     font-size: 1.1rem;
@@ -83,5 +109,8 @@
   }
   .nav-link-item {
     padding-right: 1.25rem;
+  }
+  .heroHeader {
+    background: transparent;
   }
 }

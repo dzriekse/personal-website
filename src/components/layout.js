@@ -9,14 +9,18 @@ import {
   navLinkText,
   siteTitle,
   siteTitleLink,
-  header
+  header,
+  heroContainer,
+  heroHeader,
+  heroTitleHidden
 } from './layout.module.css'
 import TransitionLink from 'gatsby-plugin-transition-link'
 import TypingText from './typingtext.js'
 import { useEffect, useState, useRef } from 'react';
 
 
-const Layout = ({ pageTitle, children }) => {
+const Layout = ({ pageTitle, variant, children }) => {
+  const isHero = variant === 'hero'
 
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => { setHydrated(true); }, []);
@@ -25,9 +29,6 @@ const Layout = ({ pageTitle, children }) => {
   const pathname = typeof window !== 'undefined' && location?.pathname
     ? location.pathname
     : '';
-  console.clear();
-  console.log("this is the pathname")
-  console.log(pathname)
   const cleanPath = pathname.replace(/\/$/, '') // location.pathname
   const data = useStaticQuery(graphql`
     query {
@@ -40,9 +41,10 @@ const Layout = ({ pageTitle, children }) => {
   `)  
   const full = `${data.site.siteMetadata.title}${cleanPath}`
   return (
-    <div className={container}>
-      <header className={header}>
-        <h1 className={siteTitle}>
+    <div className={isHero ? heroContainer : container}>
+      <header className={isHero ? `${header} ${heroHeader}` : header}>
+        {/* On the home page the title is hidden but still takes up space, so the nav stays exactly where it is on other pages */}
+        <h1 className={isHero ? `${siteTitle} ${heroTitleHidden}` : siteTitle} aria-hidden={isHero || undefined}>
           <TransitionLink to="/" className={siteTitleLink}>
             {full ? (
               <TypingText key={cleanPath} text={full} />

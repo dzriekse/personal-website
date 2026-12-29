@@ -18,8 +18,8 @@ const AboutPage = () => {
             <div className={styles.resumeContainer}>
               {/* Resume button under the picture */}
               <a
-                href="/Zumi_Riekse_Resume.pdf"   // place your PDF inside /static/
-                target="https://drive.google.com/file/d/13rsEYoBhcdQo40sWxSHiDA-8T4mB7pRJ/view?usp=sharing"
+                href="/resume"
+                target="_blank"
                 rel="noopener noreferrer"
                 className={styles.resumeButton}
               >

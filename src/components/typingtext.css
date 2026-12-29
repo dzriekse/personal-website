@@ -1,10 +1,8 @@
+/* font family/size are inherited so the header title and the hero tagline can each set their own */
 .typing-text {
-  font-family: sans-serif, monospace;
-  font-size: 1.5rem;
   display: inline;
   white-space: normal;
   overflow-wrap: anywhere;
-  overflow: hidden;
 }
 
 .cursor {
@@ -17,8 +15,4 @@
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
-}
-
-@media (max-width: 600px) {
-  .typing-text { font-size: 1.1rem; }
 }

@@ -1,74 +1,68 @@
-body {
-  margin: 0;
-  min-height: 100vh;              /* full viewport height */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
-  justify-content: center;    /* horizontal center */
-  padding: 1rem;
-  box-sizing: border-box;
-  align-items: center;        /* vertical center */
+  align-items: center;
+  overflow: hidden;
+  background: #eceef2; /* light gray */
   font-family: "Nata Sans", "Monaco", "Lucida Console", monospace;
   color: rgb(71, 5, 90);
-  margin-bottom: 2rem;
 }
 
-.box {
-  width: 700px;
-  max-width: 100%;
-  margin: 0 auto;
+.threads {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
   box-sizing: border-box;
-  min-height: 300px;
-  background: #f9f9ff; /* soft off-white */
-  border-radius: 10px;
-  padding: 2rem;
-  border: 2px solid #450746;
+  padding: 7rem 0 3rem 8vw; /* off-center, left side; top padding clears the header */
+  max-width: 100%;
+  pointer-events: none;     /* let the mouse reach the threads... */
 }
 
-.site-title {
-  font-size: 3rem;
+.content a {
+  pointer-events: auto;     /* ...but keep links clickable */
+}
+
+.name {
+  margin: 0;
+  font-family: "Alata", "Nata Sans", sans-serif;
+  font-weight: 400; /* Alata only ships one weight; a heavier value would be faked */
+  font-size: clamp(2.25rem, 6.5vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
   color: rgb(71, 5, 90);
-  font-weight: 800;
-  margin: 2rem 0;
-  margin-right: 3rem;
-  margin-left: 0.5rem;
 }
 
-.actions {
-  margin-top: auto;          /* <- this does the pushing */
-  display: flex;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(0,0,0,0.06);
+.tagline {
+  margin: 1.5rem 0 0;
+  min-height: 1.6em; /* avoid layout shift while typing */
+  font-family: "Noto Sans Mono", monospace;
+  font-size: clamp(1rem, 2.2vw, 1.6rem);
+  color: rgb(71, 5, 90);
 }
 
-.btn {
-  text-decoration: none;
-  padding: 0.6rem 1rem;
-  border-radius: 12px;
-  border: 1px solid #ccc;
-  background: #f7f7f7;
-  font-weight: 600;
-  transition: transform .15s ease, box-shadow .15s ease;
+.blurb {
+  margin: 0.75rem 0 0;
+  max-width: 28rem;
+  font-size: 1.05rem;
+  color: #444;
 }
-
-.btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-}
-
-.btn:focus-visible {
-  outline: 2px solid #4f46e5;
-  outline-offset: 2px;
-}
-
 
 .socials {
   display: flex;
-  gap: .5rem;
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
 .icon {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.6rem;
+  height: 1.6rem;
   vertical-align: middle;
 }
 
@@ -76,7 +70,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: inherit;                 /* matches your text color */
+  color: rgb(71, 5, 90);
   opacity: .85;
   transition: opacity .15s, transform .15s;
 }
@@ -89,19 +83,8 @@ body {
 }
 
 @media (max-width: 600px) {
-  .box { padding: 1.25rem; }
-  .site-title {
-    font-size: 1.75rem;
-    margin: 0.5rem 0 1rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
+  .content {
+    padding: 8rem 1rem 2rem;
   }
-  .actions { flex-wrap: wrap; }
-}
-
-@media (prefers-color-scheme: dark) {
-  .btn { background:  rgb(71, 5, 90); color: #fff; }
-  .actions { border-top-color: #222; }
+  .blurb { font-size: 1rem; }
 }
